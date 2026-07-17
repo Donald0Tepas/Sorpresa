@@ -1,0 +1,702 @@
+/* ===========================
+   FUENTES Y RESETEO
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+}
+
+/* ===========================
+        FONDO
+=========================== */
+
+body{
+
+background:
+linear-gradient(180deg,#ffb6d9 0%,#ffc9e8 30%,#ffe4f3 60%,#fff7fb 100%);
+
+position:relative;
+
+}
+
+/* Brillos */
+
+body::before{
+
+content:"";
+
+position:absolute;
+
+width:200%;
+
+height:200%;
+
+left:-50%;
+
+top:-50%;
+
+background:
+radial-gradient(circle,#ffffff88 1px,transparent 2px);
+
+background-size:55px 55px;
+
+animation:shine 35s linear infinite;
+
+opacity:.5;
+
+}
+
+@keyframes shine{
+
+0%{
+transform:translateY(0);
+}
+
+100%{
+transform:translateY(120px);
+}
+
+}
+
+/* ===========================
+        CONTENEDOR
+=========================== */
+
+.container{
+
+position:absolute;
+
+left:50%;
+
+top:50%;
+
+transform:translate(-50%,-50%);
+
+text-align:center;
+
+width:100%;
+
+padding:20px;
+
+z-index:10;
+
+}
+
+h1{
+
+font-family:'Great Vibes',cursive;
+
+font-size:70px;
+
+color:white;
+
+text-shadow:
+
+0 0 10px hotpink,
+
+0 0 20px deeppink,
+
+0 0 40px white;
+
+margin-bottom:15px;
+
+animation:title 3s infinite;
+
+}
+
+@keyframes title{
+
+50%{
+
+transform:scale(1.04);
+
+}
+
+}
+
+.subtitle{
+
+font-size:22px;
+
+color:white;
+
+margin-bottom:40px;
+
+text-shadow:0 0 8px #ff4ea1;
+
+}
+
+/* ===========================
+        REGALO
+=========================== */
+
+.gift-container{
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+}
+
+.gift{
+
+position:relative;
+
+width:220px;
+
+height:220px;
+
+cursor:pointer;
+
+transition:.8s;
+
+transform-style:preserve-3d;
+
+animation:floatGift 3s ease-in-out infinite;
+
+}
+
+@keyframes floatGift{
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+}
+
+.box{
+
+position:absolute;
+
+bottom:0;
+
+width:220px;
+
+height:150px;
+
+background:
+
+linear-gradient(145deg,#ff2b6f,#ff7ca7);
+
+border-radius:10px;
+
+box-shadow:
+
+0 15px 35px rgba(0,0,0,.25);
+
+}
+
+.lid{
+
+position:absolute;
+
+width:240px;
+
+height:55px;
+
+background:
+
+linear-gradient(145deg,#ff4f88,#ff94ba);
+
+left:-10px;
+
+top:30px;
+
+border-radius:8px;
+
+transition:1.2s;
+
+transform-origin:left bottom;
+
+z-index:5;
+
+}
+
+.ribbon.vertical{
+
+position:absolute;
+
+width:24px;
+
+height:210px;
+
+background:gold;
+
+left:98px;
+
+top:0;
+
+z-index:6;
+
+}
+
+.ribbon.horizontal{
+
+position:absolute;
+
+width:220px;
+
+height:24px;
+
+background:gold;
+
+top:78px;
+
+z-index:6;
+
+}
+
+.bow{
+
+position:absolute;
+
+width:60px;
+
+height:60px;
+
+border:12px solid gold;
+
+border-radius:50%;
+
+top:-2px;
+
+z-index:7;
+
+}
+
+.bow-left{
+
+left:52px;
+
+}
+
+.bow-right{
+
+right:52px;
+
+}
+
+.click{
+
+margin-top:25px;
+
+font-size:20px;
+
+color:white;
+
+font-weight:bold;
+
+animation:pulse 1.5s infinite;
+
+}
+
+@keyframes pulse{
+
+50%{
+
+transform:scale(1.08);
+
+}
+
+}
+
+/* ===========================
+       CARTA
+=========================== */
+
+#letter{
+
+position:fixed;
+
+left:50%;
+
+top:52%;
+
+transform:translate(-50%,-50%) scale(.2);
+
+opacity:0;
+
+pointer-events:none;
+
+transition:1.2s;
+
+z-index:200;
+
+}
+
+.paper{
+
+width:min(90vw,700px);
+
+max-height:75vh;
+
+overflow:auto;
+
+background:#fffdf7;
+
+padding:40px;
+
+border-radius:25px;
+
+box-shadow:
+
+0 20px 60px rgba(0,0,0,.25);
+
+border:8px solid #ffd2df;
+
+}
+
+.paper h2{
+
+font-family:'Great Vibes';
+
+font-size:58px;
+
+color:#ff3b88;
+
+margin-bottom:25px;
+
+text-align:center;
+
+}
+
+.paper p{
+
+font-size:21px;
+
+line-height:1.9;
+
+color:#555;
+
+text-align:justify;
+
+}
+
+/* Mostrar carta */
+
+.showLetter{
+
+opacity:1 !important;
+
+pointer-events:auto !important;
+
+transform:translate(-50%,-50%) scale(1) !important;
+
+}
+
+/* Abrir tapa */
+
+.open .lid{
+
+transform:
+
+rotate(-130deg)
+
+translate(-40px,-55px);
+
+}
+
+/* ===========================
+        GLOBOS
+=========================== */
+
+#balloons{
+
+position:absolute;
+
+width:100%;
+
+height:100%;
+
+overflow:hidden;
+
+pointer-events:none;
+
+}
+
+.balloon{
+
+position:absolute;
+
+bottom:-160px;
+
+width:65px;
+
+height:82px;
+
+border-radius:50%;
+
+animation:fly linear infinite;
+
+opacity:.95;
+
+}
+
+.balloon::after{
+
+content:"";
+
+position:absolute;
+
+width:2px;
+
+height:95px;
+
+background:white;
+
+left:50%;
+
+top:82px;
+
+}
+
+@keyframes fly{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+100%{
+
+transform:translateY(-140vh);
+
+}
+
+}
+
+/* ===========================
+        CORAZONES
+=========================== */
+
+#hearts{
+
+position:absolute;
+
+width:100%;
+
+height:100%;
+
+overflow:hidden;
+
+pointer-events:none;
+
+}
+
+.heart{
+
+position:absolute;
+
+color:#ff2d8a;
+
+font-size:22px;
+
+animation:heartMove linear infinite;
+
+opacity:.9;
+
+filter:drop-shadow(0 0 6px white);
+
+}
+
+@keyframes heartMove{
+
+0%{
+
+transform:translateY(110vh) scale(.5);
+
+opacity:0;
+
+}
+
+20%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-120vh) scale(1.4);
+
+opacity:0;
+
+}
+
+}
+
+/* ===========================
+      PÉTALOS
+=========================== */
+
+#petals{
+
+position:absolute;
+
+width:100%;
+
+height:100%;
+
+overflow:hidden;
+
+pointer-events:none;
+
+}
+
+.petal{
+
+position:absolute;
+
+font-size:24px;
+
+animation:petalFall linear infinite;
+
+}
+
+@keyframes petalFall{
+
+0%{
+
+transform:
+
+translateY(-50px)
+
+rotate(0deg);
+
+}
+
+100%{
+
+transform:
+
+translateY(120vh)
+
+rotate(720deg);
+
+}
+
+}
+
+/* ===========================
+      FIREWORKS
+=========================== */
+
+#fireworks{
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+pointer-events:none;
+
+z-index:500;
+
+}
+
+/* ===========================
+      YOUTUBE
+=========================== */
+
+#youtube-player{
+
+position:fixed;
+
+bottom:20px;
+
+right:20px;
+
+width:320px;
+
+height:180px;
+
+opacity:0;
+
+transition:1s;
+
+border-radius:15px;
+
+overflow:hidden;
+
+box-shadow:0 15px 40px rgba(0,0,0,.3);
+
+z-index:400;
+
+}
+
+.showVideo{
+
+opacity:1 !important;
+
+}
+
+/* ===========================
+      RESPONSIVE
+=========================== */
+
+@media(max-width:768px){
+
+h1{
+
+font-size:48px;
+
+}
+
+.subtitle{
+
+font-size:18px;
+
+}
+
+.paper{
+
+padding:25px;
+
+}
+
+.paper h2{
+
+font-size:42px;
+
+}
+
+.paper p{
+
+font-size:18px;
+
+}
+
+.gift{
+
+transform:scale(.8);
+
+}
+
+#youtube-player{
+
+width:260px;
+
+height:150px;
+
+}
+
+}
